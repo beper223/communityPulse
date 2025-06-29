@@ -12,11 +12,12 @@ class BaseRepository:
     def __init__(self, model_class: Type[ModelType]):
         self.model_class = model_class
 
-    def create(self, model: ModelType) -> Union[ModelType, DatabaseException]:
+    def create(self, data: dict[str, Any]) -> Union[ModelType, DatabaseException]:
         try:
-            db.session.add(model)
+            instance = self.model_class(**data)
+            db.session.add(instance)
             db.session.commit()
-            return model
+            return instance
         except SQLAlchemyError as e:
             db.session.rollback()
             return DatabaseException(f"Ошибка создания {self.model_class.__name__}: {str(e)}")
