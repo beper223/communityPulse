@@ -1,6 +1,6 @@
 from flask import Blueprint
 
-from src.api.controllers.poll import CategoryController
+from src.api.controllers.category import CategoryController
 from src.core.config import settings
 
 

@@ -92,7 +92,8 @@ class CategoryRequestDTO(BaseDTO):
         max_length=120
     )
 
-class CategoryResponseDTO(BaseDTO):
+class CategoryResponseDTO(BaseDTO,IdDTOMixin):
+    id: int
     name: str = Field(
         min_length=2,
         max_length=120
