@@ -84,11 +84,16 @@ class PollService:
         if isinstance(result, DatabaseException):
             return PollDatabaseException(result.message)
 
-        if isinstance(result, PollDatabaseException):
-            return result
-
-        polls_list = [ShortInfoPollResponseDTO.model_validate(poll).model_dump(mode='json')
-                      for poll in result]
+        polls_list = []
+        for poll in result:
+            poll_data = {
+                'id': poll.id,
+                'title': poll.title,
+                'start_date': poll.start_date,
+                'end_date': poll.end_date,
+                'category_name': poll.category.name if poll.category else None
+            }
+            polls_list.append(ShortInfoPollResponseDTO.model_validate(poll_data).model_dump(mode='json'))
 
         return polls_list
 

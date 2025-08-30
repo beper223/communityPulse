@@ -86,7 +86,7 @@ class ShortInfoPollResponseDTO(BaseDTO, IdDTOMixin):
     title: str
     start_date: datetime
     end_date: datetime
-    category_id: Optional[int]
+    category_name: str
 
 class CategoryRequestDTO(BaseDTO):
     name: str = Field(
