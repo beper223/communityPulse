@@ -29,7 +29,7 @@ class PollRequestDTO(BaseDTO):
     end_date: datetime
     is_active: bool = True
     is_anonymous: bool = True
-    category_id: Optional[int] = None
+    category_id: int
     options: list[PollOptionRequestDTO] = Field(
         min_length=2
     )
@@ -61,6 +61,7 @@ class PollUpdateRequestDTO(BaseDTO):
     )
     start_date: Optional[datetime] = None
     end_date: Optional[datetime] = None
+    category_id: Optional[int] = None
 
 
 class PollOptionResponseDTO(BaseDTO, IdDTOMixin, TimestampDTOMixin):
@@ -85,6 +86,7 @@ class ShortInfoPollResponseDTO(BaseDTO, IdDTOMixin):
     title: str
     start_date: datetime
     end_date: datetime
+    category_id: Optional[int]
 
 class CategoryRequestDTO(BaseDTO):
     name: str = Field(

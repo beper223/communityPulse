@@ -43,7 +43,8 @@ class PollService:
                 'start_date': poll_dto.start_date,
                 'end_date': poll_dto.end_date,
                 'is_anonymous': poll_dto.is_anonymous,
-                'is_active': poll_dto.is_active
+                'is_active': poll_dto.is_active,
+                'category_id': poll_dto.category_id
             }
 
             options_texts = [option.text for option in poll_dto.options]
