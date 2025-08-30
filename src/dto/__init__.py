@@ -11,7 +11,11 @@ from src.dto.poll import (
     PollResponseDTO,
     ShortInfoPollResponseDTO,
     PollUpdateRequestDTO,
-    PollOptionResponseDTO
+    PollOptionResponseDTO,
+
+    CategoryRequestDTO,
+    CategoryResponseDTO,
+    CategoryUpdateRequestDTO
 )
 
 __all__ = (
@@ -26,5 +30,9 @@ __all__ = (
     "PollResponseDTO",
     "ShortInfoPollResponseDTO",
     "PollUpdateRequestDTO",
-    "PollOptionResponseDTO"
+    "PollOptionResponseDTO",
+
+    "CategoryRequestDTO", # запрос
+    "CategoryResponseDTO", # ответ
+    "CategoryUpdateRequestDTO" # запрос на обновление
 )

@@ -36,7 +36,7 @@ class Poll(BaseModel):
     category_id: Mapped[int] = mapped_column(
         db.Integer,
         db.ForeignKey("categories.id"),
-        nullable=False
+        nullable=True
     )
 
     # Relations
